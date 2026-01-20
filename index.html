@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTV / DOOH Ad Server</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      max-width: 700px;
+      width: 95%;
+      animation: slideInFromBottom 1.2s ease-out;
+      position: relative;
+    }
+    @keyframes slideInFromBottom {
+      from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+      animation: typeWriter 2s steps(40, end) forwards;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #ffd700;
+    }
+    @keyframes typeWriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    p {
+      font-size: 1.3em;
+      margin-bottom: 30px;
+      animation: fadeInText 2.5s ease-out;
+    }
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .icon {
+      font-size: 5em;
+      margin-bottom: 20px;
+      color: #ffd700;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .image-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      animation: fadeInGallery 3s ease-out;
+    }
+    @keyframes fadeInGallery {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .image-gallery img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .image-gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+    .btn {
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      color: #333;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: buttonGlow 3.5s ease-out;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    }
+    @keyframes buttonGlow {
+      from { box-shadow: 0 0 0 rgba(255, 215, 0, 0); }
+      to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #ffed4e, #ffd700);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.8);
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 1em;
+      opacity: 0.9;
+      animation: fadeInFooter 4s ease-out;
+    }
+    .date {
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 1.1em;
+      animation: dateSlide 2.8s ease-out;
+    }
+    @keyframes dateSlide {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2em; }
+      .container { padding: 30px; }
+      .image-gallery { flex-direction: column; align-items: center; }
+      .image-gallery img { width: 200px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">📺</div>
+    <h1>CTV / DOOH Ad Server</h1>
+    <p id="currentDate" class="date"></p>
+    <p>Ad request received successfully. Your ad is now live on connected TVs and digital billboards! Experience seamless broadcasting with our advanced tech.</p>
+    <div class="image-gallery">
+      <img src="https://via.placeholder.com/300x200/ffd700/000?text=Ad+Demo+1" alt="Ad Demo 1">
+      <img src="https://via.placeholder.com/300x200/667eea/fff?text=Ad+Demo+2" alt="Ad Demo 2">
+      <img src="https://via.placeholder.com/300x200/764ba2/fff?text=Ad+Demo+3" alt="Ad Demo 3">
+    </div>
+    <button class="btn" onclick="alert('Redirecting to submission form...')">Submit Another Request</button>
+    <footer>&copy; 2023 Ad Server Inc. | Powered by Advanced Media Tech | Authored by Osama Faisal</footer>
+  </div>
+
+  <script>
+    // Add today's date with time
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    document.getElementById('currentDate').textContent = 'Today\'s Date & Time: ' + today.toLocaleDateString('en-US', options);
+  </script>
+</body>
+</html>
